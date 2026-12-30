@@ -1,0 +1,5 @@
+name: ShareDiscount
+version: '1.0.0'
+main: dev.adenvt.sharediscount.ShareDiscountPlugin
+description: Shares a villager's cure discount with all players.
+api-version: '26.4.1'

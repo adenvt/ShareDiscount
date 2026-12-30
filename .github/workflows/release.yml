@@ -1,0 +1,46 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Verify tag matches project version
+        shell: bash
+        run: |
+          tag_version="${GITHUB_REF_NAME#v}"
+          project_version="$(sed -nE 's/^[[:space:]]*version[[:space:]]*=[[:space:]]*"(.*)"[[:space:]]*$/\1/p' build.gradle.kts)"
+          echo "Tag: $GITHUB_REF_NAME (version $tag_version), build.gradle.kts version: $project_version"
+          if [ "$tag_version" != "$project_version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match project version '${project_version}'"
+            exit 1
+          fi
+
+      - name: Build
+        run: ./gradlew build --console=plain
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: build/libs/ShareDiscount-*.jar
+          generate_release_notes: true
+          fail_on_unmatched_files: true
