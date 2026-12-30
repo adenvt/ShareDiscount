@@ -1,0 +1,69 @@
+name: Bug report
+description: Report a reproducible problem with ShareDiscount.
+title: "bug: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: Before submitting, check whether this issue has already been reported. Please redact server addresses, player details, and secrets from logs.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the problem clearly.
+      placeholder: The villager discount is not shared when...
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: ShareDiscount version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: paper-version
+    attributes:
+      label: Paper version
+      placeholder: 26.4.1 build 94
+    validations:
+      required: true
+  - type: input
+    id: java-version
+    attributes:
+      label: Java version
+      placeholder: Java 25
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: List the steps needed to reproduce the issue.
+      placeholder: |
+        1. Cure a zombie villager...
+        2. Join with another player...
+        3. Right-click the villager...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Paste relevant server log lines. Remove IP addresses, credentials, and other sensitive information first.
+      render: text
+    validations:
+      required: false
